@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>NoorAI — Quran Reel Generator</title>
+  <link rel="stylesheet" href="style.css"/>
+</head>
+<body>
+
+<div class="background-glow"></div>
+
+<header>
+  <h1>Noor<span>AI</span></h1>
+
+  <nav>
+    <a href="#">Accueil</a>
+    <a href="#">Templates</a>
+    <a href="#">Récitateurs</a>
+  </nav>
+</header>
+
+<main>
+
+<section class="generator">
+
+  <div class="left-panel">
+
+    <p class="badge">AI Quran Reel Generator</p>
+
+    <h2>Crée des Reels Coraniques</h2>
+
+    <p class="subtitle">
+      Génère des vidéos verticales avec récitations et backgrounds dynamiques.
+    </p>
+
+    <div class="form-group">
+      <label>Sourate</label>
+      <input type="text" id="surah" value="Ar-Rahman"/>
+    </div>
+
+    <div class="form-row">
+
+      <div>
+        <label>Début</label>
+        <input type="number" id="start" value="13"/>
+      </div>
+
+      <div>
+        <label>Fin</label>
+        <input type="number" id="end" value="16"/>
+      </div>
+
+    </div>
+
+    <div class="form-group">
+      <label>Récitateur</label>
+
+      <select id="reciter">
+        <option>Mishary Alafasy</option>
+        <option>Maher Al-Muaiqly</option>
+        <option>Yasser Al-Dosari</option>
+        <option>Raad Al-Kurdi</option>
+        <option>Islam Sobhi</option>
+        <option>Sudais</option>
+        <option>Abdul Basit</option>
+      </select>
+    </div>
+
+    <label>Background</label>
+
+    <div class="background-grid">
+
+      <button class="bg-card active" onclick="changeBackground('kaaba', this)">
+        Kaaba
+      </button>
+
+      <button class="bg-card" onclick="changeBackground('desert', this)">
+        Désert
+      </button>
+
+      <button class="bg-card" onclick="changeBackground('rain', this)">
+        Pluie
+      </button>
+
+      <button class="bg-card" onclick="changeBackground('mosque', this)">
+        Mosquée
+      </button>
+
+    </div>
+
+    <button class="generate-btn" onclick="generateReel()">
+      Générer le Reel
+    </button>
+
+  </div>
+
+  <div class="preview-panel">
+
+    <div class="preview-phone">
+
+      <img
+        src="https://images.unsplash.com/photo-1564769625905-50e93615e769?q=80&w=1200&auto=format&fit=crop"
+        id="preview-bg"
+      />
+
+      <div class="overlay"></div>
+
+      <div class="top-bar">
+        <span id="preview-surah">Ar-Rahman 13-16</span>
+        <span class="ai-badge">AI</span>
+      </div>
+
+      <div class="ayah-container">
+
+        <h3>
+          فَبِأَيِّ آلَاءِ رَبِّكُمَا تُكَذِّبَانِ
+        </h3>
+
+        <p>
+          Lequel des bienfaits de votre Seigneur nierez-vous ?
+        </p>
+
+        <div class="reciter-pill" id="preview-reciter">
+          Mishary Alafasy
+        </div>
+
+        <div class="progress-bar">
+          <div class="progress"></div>
+        </div>
+
+      </div>
+    </div>
+
+    <div class="success-box" id="success-box">
+
+      <h2>Reel généré avec succès</h2>
+
+      <p>
+        Votre vidéo AI est prête.
+      </p>
+
+      <button>Télécharger MP4</button>
+
+    </div>
+
+  </div>
+
+</section>
+
+</main>
+
+<script src="script.js"></script>
+</body>
+</html>
